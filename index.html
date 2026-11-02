@@ -1,10 +1,11 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Política de privacidad · BidCap</title><link rel="stylesheet" href="estilo.css"></head><body><main>
 <nav><a href="index.html">Privacidad</a><a href="privacy.html">English</a><a href="soporte.html">Soporte</a></nav>
 <h1>Política de privacidad de BidCap</h1>
-<div class="meta">Última actualización: 18 de octubre de 2026 · BidCap antes se llamaba CardBid</div>
+<div class="meta">Última actualización: 1 de noviembre de 2026 · BidCap antes se llamaba CardBid</div>
 <p>BidCap es una herramienta de referencia de precios para subastas de cartas coleccionables en vivo. Esta política describe qué hace la app con tus datos, escrita para coincidir con lo que la app hace y no con una plantilla.</p>
 <h2>1. Tu cuenta</h2>
-<p>BidCap usa <strong>Sign in with Apple</strong>. No pedimos contraseña, correo, teléfono ni fecha de nacimiento. Apple nos entrega un identificador opaco que sólo sirve dentro de BidCap, y tu nombre si decides compartirlo. Tú además escoges un nombre de usuario dentro de la app. Estos datos se guardan <strong>únicamente en tu dispositivo</strong>. No existe un servidor de cuentas: no se envían, no se sincronizan y no podemos verlos.</p>
+<p>BidCap usa <strong>Sign in with Apple</strong>. No pedimos contraseña, correo, teléfono ni fecha de nacimiento. Apple nos entrega un identificador opaco que sólo sirve dentro de BidCap, y tu nombre si decides compartirlo. Tú además escoges un nombre de usuario dentro de la app. Estos datos se guardan <strong>únicamente en tu dispositivo</strong>.</p>
+<p>Sólo si activas el reconocimiento de cartas en la nube (sección 5), la app envía una vez el token de inicio de sesión de Apple al servidor de identificación de BidCap, que lo verifica con Apple y devuelve una credencial de acceso para esa función. El servidor guarda sólo un hash irreversible del identificador de Apple y de la credencial (nunca el identificador, tu nombre, correo ni dirección de red). Las credenciales caducadas o revocadas se borran a los 30 días; cerrar sesión revoca la credencial y eliminar la cuenta las borra todas.</p>
 <p>Puedes cerrar sesión o eliminar tu cuenta desde Perfil. Cerrar sesión borra de tu dispositivo el identificador, el nombre y el usuario; eliminar la cuenta además borra el identificador aleatorio de instalación y las huellas de cartas aprendidas, y apaga las funciones opcionales de la sección 5. Tu colección y tus ajustes se conservan hasta que borres la app. Para revocar el acceso del lado de Apple: Ajustes de iOS, tu nombre, Inicio de sesión y seguridad, Iniciar sesión con Apple.</p>
 <h2>2. Lectura de pantalla</h2>
 <p>Para reconocer una carta mientras ves una subasta, BidCap usa la extensión de transmisión de pantalla de Apple (ReplayKit). <strong>Sólo corre cuando tú la inicias</strong>, desde la app o el Centro de control, y se detiene cuando la detienes. iOS muestra el indicador de grabación todo el tiempo.</p>
@@ -23,6 +24,8 @@
 </ul>
 <h2>5. Funciones opcionales (apagadas por omisión)</h2>
 <p>Cada una está <strong>apagada</strong> hasta que la enciendes en Perfil, donde se explica antes de activarla. Puedes apagarla en cualquier momento; desde entonces no se envía nada nuevo (una solicitud que ya estaba en curso puede terminar).</p>
+<h3>Reconocimiento de cartas en la nube</h3>
+<p>BidCap te pide permiso al iniciar sesión y puedes apagarlo cuando quieras en Perfil. Cuando está encendido, durante una sesión en vivo la app envía por HTTPS al servidor de identificación propio de BidCap un recorte pequeño y enderezado sólo de la carta (unos 320 píxeles de alto, nunca la pantalla completa), junto con la credencial de acceso anterior, para reconocer qué carta es. El servidor la compara con su catálogo y devuelve las posibles coincidencias. Las imágenes no se guardan; el registro técnico del servidor conserva sólo el número de lote, los tiempos, el identificador de la carta encontrada y la fuerza de la coincidencia, sin imágenes, credenciales ni direcciones de red. Los precios y tu límite siempre se calculan en tu dispositivo.</p>
 <h3>Maestro con IA (OpenAI)</h3>
 <p>Un asistente que usa la API de OpenAI para ayudar a identificar cartas y explicar precios. Cuando está encendido, BidCap envía por HTTPS a su servidor, y éste a OpenAI para su análisis:</p>
 <ul>
